@@ -1,0 +1,57 @@
+vehicle:
+  mass_kg: 280
+  maximum_speed_kmh: 120
+  wheel_radius_m: 0.23
+  gear_reduction_ratio: 4
+  drag_area_m2: 0.9
+  rolling_resistance_coefficient: 0.015
+  maximum_acceleration_mps2: 10
+  maximum_braking_mps2: 12
+  maximum_traction_force_n: 3000
+  wheelbase_m: 1.55
+  track_width_m: 1.22
+  maximum_brake_pressure_bar: 100
+  maximum_lateral_acceleration_mps2: 14
+  wheel_slip_fraction: 0.02
+motor:
+  maximum_power_kw: 80
+  maximum_torque_nm: 200
+  efficiency: 0.92
+  maximum_regen_torque_nm: 65
+  regen_blend: 0.65
+  minimum_regen_speed_mps: 1.5
+  copper_loss_w_per_nm_squared: 0.08
+  inverter_efficiency: 0.97
+battery:
+  nominal_voltage_v: 400
+  capacity_kwh: 7
+  initial_soc_percent: 95
+  maximum_discharge_current_a: 250
+  maximum_charge_current_a: 100
+  internal_resistance_ohm: 0.08
+  series_cells: 108
+  cell_voltage_spread_v: 0.025
+  cell_temperature_spread_c: 2
+  auxiliary_power_w: 160
+  low_soc_derating_percent: 15
+  low_soc_cutoff_percent: 2
+environment:
+  ambient_temperature_c: 22
+  air_density_kg_m3: 1.225
+simulation:
+  timestep_ms: 10
+  random_seed: 42
+  sensor_noise_enabled: true
+  speed_noise_kmh: 0.08
+  current_noise_a: 0.12
+  temperature_noise_c: 0.08
+thermal:
+  motor: {capacity_j_per_c: 20000, transfer_w_per_c: 85, warning_c: 75, derate_c: 90, critical_c: 115}
+  inverter: {capacity_j_per_c: 11000, transfer_w_per_c: 65, warning_c: 65, derate_c: 80, critical_c: 105}
+  battery: {capacity_j_per_c: 48000, transfer_w_per_c: 55, warning_c: 45, derate_c: 52, critical_c: 65}
+  coolant_capacity_j_per_c: 15000
+  passive_fraction: 0.1
+  radiator_w_per_c: 95
+  fan_w_per_c: 170
+  pump_on_c: 33
+  fan_on_c: 42

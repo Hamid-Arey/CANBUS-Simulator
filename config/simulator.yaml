@@ -1,0 +1,42 @@
+scenario: normal
+backend: console
+channel: null
+bitrate: 500000
+host: 127.0.0.1
+port: 5005
+duration: null
+time_scale: 1
+log_level: INFO
+latch_safety_faults: true
+diagnostics_during_shutdown: true
+startup_times_s: [1, 3, 5]
+track:
+  # [length m, target km/h, steering wheel-equivalent road angle degrees]
+  - [100, 95, 0]
+  - [45, 43, 9]
+  - [95, 85, -2]
+  - [50, 48, -8]
+  - [80, 83, 0]
+  - [50, 42, 10]
+message_rates:
+  VehicleDynamics: 50
+  DriverInputs: 50
+  VehicleStatus: 20
+  MotorTelemetry: 20
+  InverterTelemetry: 10
+  BatteryTelemetry: 10
+  BatteryCellTelemetry: 5
+  BMSStatus: 10
+  WheelSpeeds: 50
+  CoolingTelemetry: 5
+  SafetyStatus: 20
+  RaceTelemetry: 10
+  LaunchControlStatus: 20
+  SimulatorHeartbeat: 1
+  BatteryEnergy: 5
+  LapHistory: 10
+groups:
+  battery: [BatteryTelemetry, BatteryCellTelemetry, BMSStatus, BatteryEnergy]
+  drivetrain: [MotorTelemetry, InverterTelemetry]
+  safety: [SafetyStatus, VehicleStatus]
+  race: [RaceTelemetry, LapHistory]
