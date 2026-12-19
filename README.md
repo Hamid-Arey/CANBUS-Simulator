@@ -1,4 +1,4 @@
-# Ravens Racing Electric Formula SAE CAN Simulator
+# Carleton Formula Electric CAN Simulator
 
 A standalone Python CLI for developing and testing the electric Formula SAE dashboard without the race car. It generates interconnected EV telemetry from a fixed-step physical model and encodes it as Classical CAN using a DBC.
 
